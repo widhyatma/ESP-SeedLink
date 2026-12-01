@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 JERUKAGUNG SEISMOLOGI. All rights reserved.
+// Dual-licensed under GNU AGPLv3 (Community/Research) or Proprietary Commercial License.
+
 #pragma once
 
 #include <Arduino.h>
@@ -9,6 +13,9 @@
 #ifndef STATION_CODE
 #define STATION_CODE "JERIS"
 #endif
+#ifndef STATION_NAME
+#define STATION_NAME "Jerukagung Seismologi"
+#endif
 #ifndef CHANNEL_CODE
 #define CHANNEL_CODE "EHZ"
 #endif
@@ -17,6 +24,67 @@
 #endif
 #ifndef NETWORK_CODE
 #define NETWORK_CODE "AM"
+#endif
+#ifndef SEEDLINK_PORT
+#define SEEDLINK_PORT 18000
+#endif
+#ifndef MASTER_SAMPLING_RATE_HZ
+#define MASTER_SAMPLING_RATE_HZ 100
+#endif
+#ifndef SAMPLING_RATE_HZ
+#define SAMPLING_RATE_HZ 100
+#endif
+#ifndef MAX_SAMPLES_PER_RECORD
+#define MAX_SAMPLES_PER_RECORD 100
+#endif
+#ifndef SAMPLES_PER_RECORD
+#define SAMPLES_PER_RECORD 100
+#endif
+
+// Konfigurasi SNTP Server Default (UTC untuk BTIME MiniSEED)
+#ifndef NTP_SERVER_1
+#define NTP_SERVER_1              "pool.ntp.org"
+#endif
+#ifndef NTP_SERVER_2
+#define NTP_SERVER_2              "time.nist.gov"
+#endif
+#ifndef NTP_SERVER_3
+#define NTP_SERVER_3              "id.pool.ntp.org"
+#endif
+#ifndef GMT_OFFSET_SEC
+#define GMT_OFFSET_SEC            0
+#endif
+#ifndef DAYLIGHT_OFFSET_SEC
+#define DAYLIGHT_OFFSET_SEC       0
+#endif
+
+#ifndef CHANNEL_META_DEFINED
+#define CHANNEL_META_DEFINED
+// Definisi metadata saluran FDSN (Band, Orientasi, Sample Rate, Record Size)
+struct ChannelMeta {
+    const char* code;          // e.g. "EHZ", "BFZ"
+    const char* location;      // e.g. "00"
+    char band;                 // 'E', 'B', 'S', etc.
+    char orientation;          // 'Z', 'N', 'E', 'H'
+    uint16_t sampleRate;       // e.g. 100, 50, 20 Hz
+    uint16_t samplesPerRecord; // Jumlah sample per record (1.0 detik)
+};
+#endif
+
+#ifndef AVAILABLE_CHANNELS_DEFINED
+#define AVAILABLE_CHANNELS_DEFINED
+const ChannelMeta AVAILABLE_CHANNELS[] = {
+    {"EHZ", "00", 'E', 'Z', 100, 100},
+    {"EHN", "00", 'E', 'N', 100, 100},
+    {"EHE", "00", 'E', 'E', 100, 100},
+    {"BHZ", "00", 'B', 'Z', 50,  50},
+    {"BHN", "00", 'B', 'N', 50,  50},
+    {"BHE", "00", 'B', 'E', 50,  50},
+    {"SHZ", "00", 'S', 'Z', 50,  50},
+    {"SHN", "00", 'S', 'N', 50,  50},
+    {"SHE", "00", 'S', 'E', 50,  50}
+};
+const size_t NUM_CHANNELS = sizeof(AVAILABLE_CHANNELS) / sizeof(AVAILABLE_CHANNELS[0]);
 #endif
 
 // Standard MiniSEED record size (512 bytes)
@@ -83,7 +151,7 @@ public:
         uint16_t sampleCount,
         uint16_t sampleRateHz,
         time_t utcEpochSec,
-        uint16_t microsecOffset = 0,
+        uint32_t microsecOffset = 0,
         const char* stationCode = STATION_CODE,
         const char* channelCode = CHANNEL_CODE,
         const char* locationCode = LOCATION_CODE,

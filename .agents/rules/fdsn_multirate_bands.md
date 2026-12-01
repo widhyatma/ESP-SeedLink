@@ -36,3 +36,14 @@ Standarisasi konfigurasi saluran, laju cuplik (*sampling rate*), dan pembungkus 
      $$\Delta t = \frac{N_{\text{samples}}}{f_s}$$
    - Mencegah timbulnya celah semu (*false data gaps*) pada klien visualisasi seperti USGS SWARM.
 
+6. **Standar Saluran Magnetometer Geomagnetik (Band F):**
+   - Menggunakan kode instrumen FDSN SEED **`F`** (*Magnetometer*).
+   - Sampling rate Broadband **50 Hz** ($20.000\ \mu\text{s}$ interval cuplik).
+   - 3 Komponen ortogonal:
+     - **`BFZ`**: Komponen Vertikal $Z$
+     - **`BFN`**: Komponen Horisontal Utara $N$ ($X$-axis)
+     - **`BFH`**: Komponen Horisontal Lainnya $H$ ($Y$-axis)
+   - Ukuran record: 50 sampel per paket MiniSEED (1.0 detik per paket).
+   - Sinyal diproses dengan filter recursive DC-Blocker ($R = 0.993, f_c \approx 0.055\text{ Hz}$) untuk variometer medan mikro.
+
+
